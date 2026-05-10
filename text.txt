@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Hero - เรียนภาษาอังกฤษสนุก ง่าย เร็ว</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'Inter', 'sans-serif'],
+                        thai: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        hero: {
+                            purple: '#8B5CF6',
+                            pink: '#EC4899',
+                            orange: '#F97316',
+                            yellow: '#FBBF24',
+                            blue: '#3B82F6',
+                            teal: '#14B8A6',
+                            dark: '#1E1B4B',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(139, 92, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.8), 0 0 40px rgba(236, 72, 153, 0.4)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Kanit', 'Inter', sans-serif; overflow-x: hidden; }
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4C1D95 100%);
+        }
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.12;
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: rotate(-15deg);
+            color: #8B5CF6;
+            font-weight: bold;
+        }
+        .game-btn { transition: all 0.1s; }
+        .game-btn:active { transform: scale(0.95); }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .floating-xp {
+            animation: floatUp 1s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+        }
+        .mascot-bounce { animation: mascotBounce 2s ease-in-out infinite; }
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-3deg); }
+            75% { transform: translateY(-5px) rotate(3deg); }
+        }
+        .paypal-btn {
+            background: linear-gradient(135deg, #0070BA 0%, #005EA6 100%);
+        }
+        .paypal-btn:hover {
+            background: linear-gradient(135deg, #005EA6 0%, #004C8C 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+
+    <!-- Hidden iframe for email form submissions -->
+    <iframe name="hidden-form-target" style="display:none;"></iframe>
+
+    <!-- Security Watermark -->
+    <div id="security-watermark" class="watermark hidden"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="app.goHome()">
+                    <div class="w-9 h-9 bg-gradient-to-br from-hero-purple to-hero-pink rounded-xl flex items-center justify-center shadow-lg shadow-hero-purple/30">
+                        <i class="fas fa-bolt text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold gradient-text leading-none">English Hero</span>
+                        <div class="text-[10px] text-gray-400 leading-none mt-0.5">เรียนสนุก จำได้จริง</div>
+                    </div>
+                </div>
+                
+                <div id="nav-guest" class="flex items-center space-x-3">
+                    <button onclick="app.showLogin()" class="text-gray-600 hover:text-hero-purple font-medium transition text-sm">เข้าสู่ระบบ</button>
+                    <button onclick="app.showPurchase()" class="bg-gradient-to-r from-hero-purple to-hero-pink text-white px-4 py-2 rounded-full font-medium text-sm shadow-lg shadow-hero-purple/25 hover:shadow-xl transition transform hover:scale-105">
+                        ซื้อคอร์ส
+                    </button>
+                </div>
+
+                <div id="nav-user" class="hidden items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="flex items-center space-x-1 bg-orange-50 px-3 py-1.5 rounded-full border border-orange-100">
+                            <i class="fas fa-fire text-hero-orange"></i>
+                            <span id="streak-count" class="text-sm font-bold text-hero-orange">0</span>
+                        </div>
+                        <div class="flex items-center space-x-1 bg-purple-50 px-3 py-1.5 rounded-full border border-purple-100">
+                            <i class="fas fa-star text-hero-purple text-xs"></i>
+                            <span id="xp-count" class="text-sm font-bold text-hero-purple">0</span>
+                            <span class="text-xs text-gray-400">XP</span>
+                        </div>
+                        <div class="flex items-center space-x-1 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
+                            <i class="fas fa-gem text-hero-blue text-xs"></i>
+                            <span id="gem-count" class="text-sm font-bold text-hero-blue">0</span>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 hover:bg-gray-50 rounded-full px-2 py-1 transition">
+                            <img id="user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=hero" class="w-8 h-8 rounded-full bg-gray-100" alt="Profile">
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 origin-top-right z-50">
+                            <div class="p-2">
+                                <button onclick="app.showProfile()" class="w-full text-left px-4 py-2 hover:bg-gray-50 rounded-xl text-sm font-thai">โปรไฟล์</button>
+                                <button onclick="app.showSettings()" class="w-full text-left px-4 py-2 hover:bg-gray-50 rounded-xl text-sm font-thai">ตั้งค่า</button>
+                                <button onclick="app.showAdmin()" class="w-full text-left px-4 py-2 hover:bg-gray-50 rounded-xl text-sm font-thai text-hero-purple"><i class="fas fa-lock mr-2"></i>แอดมิน</button>
+                                <div class="border-t border-gray-100 my-1"></div>
+                                <button onclick="app.logout()" class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-500 rounded-xl text-sm font-thai">ออกจากระบบ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="md:hidden text-gray-600" onclick="app.toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="
